@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Magical Love Letter</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to right, #ff758c, #ff7eb3);
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.envelope {
+  width: 250px;
+  height: 150px;
+  background: white;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  cursor: pointer;
+  position: relative;
+  transition: 0.6s;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.envelope.open {
+  transform: scale(0);
+}
+
+.letter {
+  position: absolute;
+  width: 350px;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+  transform: scale(0);
+  transition: 0.6s;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+.letter.show {
+  transform: scale(1);
+}
+
+.floating {
+  position: absolute;
+  font-size: 25px;
+  animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-800px); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="envelope" id="envelope" onclick="openLetter()">
+  💌 Click to Open
+</div>
+
+<div class="letter" id="letter">
+  <h2>Happy Valentine's Day 💖</h2>
+  <p>
+    RAM🤍
+    Idhu nambaluku 3rd year Valentine✨
+    Namba Idhey mathiri onna Irukanum Epoyumey🤗Nee enkudavey iru enna vittu epoyum poidadha seriya
+    Love you lot Ramuuuu🤍
+  </p>
+  <p><b>You're my special person Ram❤️</b></p>
+</div>
+
+<script>
+function openLetter() {
+  document.getElementById("envelope").classList.add("open");
+  document.getElementById("letter").classList.add("show");
+
+  for (let i = 0; i < 20; i++) {
+    let heart = document.createElement("div");
+    heart.innerHTML = "❤️";
+    heart.className = "floating";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.top = "100vh";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+
+    let butterfly = document.createElement("div");
+    butterfly.innerHTML = "🦋";
+    butterfly.className = "floating";
+    butterfly.style.left = Math.random() * 100 + "vw";
+    butterfly.style.top = "100vh";
+    butterfly.style.animationDuration = (Math.random() * 3 + 4) + "s";
+    document.body.appendChild(butterfly);
+  }
+}
+</script>
+
+</body>
+</html>
+
